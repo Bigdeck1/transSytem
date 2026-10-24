@@ -267,8 +267,208 @@
 }
 
 /* ==========================
-   RESPONSIVE
+   UNIFIED SERVICE MODALS & OPTIONS
 ========================== */
+.service-option-modal-content {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  max-width: 600px;
+  width: 92%;
+  padding: 30px;
+  box-shadow: var(--shadow-xl);
+  text-align: center;
+  position: relative;
+  animation: fadeIn 0.25s ease;
+}
+
+.service-option-card {
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 18px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.service-option-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-blue);
+  box-shadow: 0 10px 24px rgba(25, 118, 210, 0.15);
+}
+
+.service-option-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.service-option-icon.hauling {
+  background: #E3F2FD;
+  color: #1976D2;
+}
+
+.service-option-icon.rental {
+  background: #EDE7F6;
+  color: #673AB7;
+}
+
+/* Unified Service Modal Design */
+.unified-service-modal {
+  max-width: 660px;
+  width: 92%;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-xl);
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: fadeIn 0.25s ease;
+}
+
+.service-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.service-modal-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.service-modal-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-modal-badge.hauling {
+  background: #E3F2FD;
+  color: #1976D2;
+}
+
+.service-modal-badge.rental {
+  background: #EDE7F6;
+  color: #673AB7;
+}
+
+.service-modal-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--primary-navy);
+}
+
+.service-modal-subtitle {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.service-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.service-form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-form-group.full-width {
+  grid-column: span 2;
+}
+
+.service-form-group label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.service-form-group input,
+.service-form-group select,
+.service-form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  font-size: 13.5px;
+  color: var(--text-main);
+  transition: all 0.2s ease;
+}
+
+.service-form-group input:focus,
+.service-form-group select:focus,
+.service-form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.12);
+}
+
+/* Service Type Tag Pills */
+.service-type-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  text-transform: uppercase;
+}
+
+.service-type-tag.hauling {
+  background: #E3F2FD;
+  color: #1565C0;
+}
+
+.service-type-tag.rental {
+  background: #EDE7F6;
+  color: #512DA8;
+}
+
+.modal-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.modal-footer-actions .btn-secondary,
+.modal-footer-actions .btn-primary {
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+/* Responsive */
 @media (max-width: 1024px) {
   .trip-list {
     width: 100%;

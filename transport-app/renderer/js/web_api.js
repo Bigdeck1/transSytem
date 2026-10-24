@@ -606,6 +606,54 @@
           body: JSON.stringify({ status })
         });
       }
+    },
+
+    // --------------------
+    // Car Rentals API
+    // --------------------
+    rentals: {
+      getAll: async () => {
+        const res = await apiFetch("/api/rentals");
+        return Array.isArray(res) ? res : res?.data || [];
+      },
+      getById: async (id) => {
+        return apiFetch(`/api/rentals/${encodeURIComponent(id)}`);
+      },
+      checkAvailability: async (payload) => {
+        return apiFetch("/api/rentals/check-availability", {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+      },
+      create: async (payload) => {
+        return apiFetch("/api/rentals", {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+      },
+      updateStatus: async (id, status) => {
+        return apiFetch(`/api/rentals/${encodeURIComponent(id)}/status`, {
+          method: "PATCH",
+          body: JSON.stringify({ status })
+        });
+      },
+      checkout: async (payload) => {
+        return apiFetch("/api/rentals/checkout", {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+      },
+      return: async (payload) => {
+        return apiFetch("/api/rentals/return", {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+      },
+      delete: async (id) => {
+        return apiFetch(`/api/rentals/${encodeURIComponent(id)}`, {
+          method: "DELETE"
+        });
+      }
     }
   };
 

@@ -42,6 +42,7 @@ window.initScheduling_page = function () {
   // State
   // --------------------
   let trips = [];
+  let rentals = [];
   let employees = [];
   let vehicles = [];
   let clients = [];
@@ -51,6 +52,8 @@ window.initScheduling_page = function () {
   let clientsMap = {};
   let selectedTripId = null;
   let editingTripId = null;
+  let selectedService = null; // { type: 'hauling' | 'rental', id: any }
+  let currentServiceFilter = "all"; // 'all' | 'hauling' | 'rental'
 
   // --------------------
   // Utility Functions
@@ -68,6 +71,24 @@ window.initScheduling_page = function () {
         return "status-delayed";
       default:
         return "";
+    }
+  };
+
+  const getRentalStatusClass = (status) => {
+    switch ((status || "").toLowerCase()) {
+      case "active":
+        return "status-in-transit";
+      case "reserved":
+      case "pending":
+        return "status-scheduled";
+      case "completed":
+      case "returned":
+        return "status-completed";
+      case "overdue":
+      case "cancelled":
+        return "status-delayed";
+      default:
+        return "status-scheduled";
     }
   };
 
@@ -211,14 +232,66 @@ window.initScheduling_page = function () {
     }
   };
 
-  const loadTrips = async () => {
+  // --------------------
+  // Metrics & Filters
+  // --------------------
+  const filterAllBtn = document.getElementById("filterAllBtn");
+  const filterHaulingBtn = document.getElementById("filterHaulingBtn");
+  const filterRentalsBtn = document.getElementById("filterRentalsBtn");
+
+  const updateMetrics = () => {
+    const activeTripsCount = (trips || []).filter((t) =>
+      ["in transit", "in-transit", "scheduled", "pending"].includes((t.status || "").toLowerCase())
+    ).length;
+    const activeRentalsCount = (rentals || []).filter((r) =>
+      ["active", "reserved"].includes((r.rental_status || "").toLowerCase())
+    ).length;
+    const availableVehiclesCount = (vehicles || []).filter(
+      (v) => (v.status || "").toLowerCase() === "available"
+    ).length;
+    const totalServicesCount = (trips || []).length + (rentals || []).length;
+
+    const statTrips = document.getElementById("statActiveTrips");
+    const statRentals = document.getElementById("statActiveRentals");
+    const statVehicles = document.getElementById("statAvailableVehicles");
+    const statTotal = document.getElementById("statTotalServices");
+
+    if (statTrips) statTrips.textContent = activeTripsCount;
+    if (statRentals) statRentals.textContent = activeRentalsCount;
+    if (statVehicles) statVehicles.textContent = availableVehiclesCount;
+    if (statTotal) statTotal.textContent = totalServicesCount;
+  };
+
+  const setFilter = (filter) => {
+    currentServiceFilter = filter;
+    [filterAllBtn, filterHaulingBtn, filterRentalsBtn].forEach((btn) =>
+      btn?.classList.remove("active")
+    );
+    if (filter === "all") filterAllBtn?.classList.add("active");
+    else if (filter === "hauling") filterHaulingBtn?.classList.add("active");
+    else if (filter === "rental") filterRentalsBtn?.classList.add("active");
+    renderServices(searchInput?.value || "");
+  };
+
+  filterAllBtn?.addEventListener("click", () => setFilter("all"));
+  filterHaulingBtn?.addEventListener("click", () => setFilter("hauling"));
+  filterRentalsBtn?.addEventListener("click", () => setFilter("rental"));
+
+  const loadServices = async () => {
     try {
-      trips = await window.api.getTrips();
-      renderTrips(searchInput.value);
+      const [fetchedTrips, fetchedRentals] = await Promise.all([
+        window.api.getTrips ? window.api.getTrips() : Promise.resolve([]),
+        window.api.rentals?.getAll ? window.api.rentals.getAll() : Promise.resolve([]),
+      ]);
+      trips = Array.isArray(fetchedTrips) ? fetchedTrips : [];
+      rentals = Array.isArray(fetchedRentals) ? fetchedRentals : [];
+      updateMetrics();
+      renderServices(searchInput?.value || "");
     } catch (err) {
-      console.error("Failed to load trips:", err);
+      console.error("Failed to load services:", err);
     }
   };
+  const loadTrips = loadServices; // Alias for backward compatibility
 
   const loadTripNumber = async () => {
     const allTrips = await window.api.getTrips();
@@ -248,51 +321,142 @@ window.initScheduling_page = function () {
   };
 
   // --------------------
-  // Rendering Logic
+  // Unified Rendering Logic
   // --------------------
-  const renderTrips = (filter = "") => {
+  const renderServices = (filter = "") => {
     tripsContainer.innerHTML = "";
-
     const search = (filter || "").trim().toLowerCase();
-    if (!search) {
-      tripsContainer.innerHTML = '<p style="text-align:center; color:#94a3b8; padding: 40px;">Please use the search bar to display dispatch records.</p>';
-      return;
+
+    // Compile unified items
+    let unifiedItems = [];
+
+    if (currentServiceFilter === "all" || currentServiceFilter === "hauling") {
+      trips.forEach((t) => {
+        unifiedItems.push({
+          _type: "hauling",
+          id: t.id,
+          code: t.trip_number || `TRP-${t.id}`,
+          title: t.trip_number || "Hauling Dispatch",
+          sub: `${driversMap[t.driver_id]?.full_name || "Unassigned Driver"} • ${vehiclesMap[t.vehicle_id]?.plate || "No Vehicle"}`,
+          driverName: driversMap[t.driver_id]?.full_name || "",
+          vehiclePlate: vehiclesMap[t.vehicle_id]?.plate || "",
+          clientName: clientsMap[t.client_id]?.name || "",
+          cargoOrDuration: t.cargo || "General Cargo",
+          status: t.status || "Pending",
+          statusClass: getStatusClass(t.status),
+          date: t.pickup_time || t.created_at,
+          raw: t,
+        });
+      });
     }
 
-    const filtered = trips.filter((trip) => {
-      return (
-        (trip.trip_number || "").toLowerCase().includes(search) ||
-        (driversMap[trip.driver_id]?.full_name || "").toLowerCase().includes(search) ||
-        (vehiclesMap[trip.vehicle_id]?.plate || "").toLowerCase().includes(search) ||
-        (clientsMap[trip.client_id]?.name || "").toLowerCase().includes(search)
-      );
-    });
-
-    if (!filtered.length) {
-      tripsContainer.innerHTML = '<p style="text-align:center; color:#94a3b8;">No trips found</p>';
-      return;
+    if (currentServiceFilter === "all" || currentServiceFilter === "rental") {
+      rentals.forEach((r) => {
+        const clientName = r.clients?.name || clientsMap[r.client_id]?.name || "Rental Customer";
+        const vehiclePlate = r.vehicles?.plate || vehiclesMap[r.vehicle_id]?.plate || "Fleet Vehicle";
+        unifiedItems.push({
+          _type: "rental",
+          id: r.id,
+          code: r.agreement_number || `RNT-${r.id}`,
+          title: r.agreement_number || `Rental Agreement`,
+          sub: `${clientName} • ${vehiclePlate}`,
+          driverName: r.employees?.full_name || (r.rental_type === "With Driver" ? "With Driver" : "Self-Drive"),
+          vehiclePlate: vehiclePlate,
+          clientName: clientName,
+          cargoOrDuration: `${r.total_days || 1} Days • ₱${Number(r.base_rental_amount || 0).toLocaleString()}`,
+          status: r.rental_status || "Reserved",
+          statusClass: getRentalStatusClass(r.rental_status),
+          date: r.start_datetime || r.created_at,
+          raw: r,
+        });
+      });
     }
 
-    filtered.forEach((trip) => {
-      const btn = document.createElement("div");
-      btn.className = "trip-item" + (trip.id === selectedTripId ? " active" : "");
-      btn.innerHTML = `
-        <h3>${trip.trip_number}</h3>
-        <p>${driversMap[trip.driver_id]?.full_name || "N/A"} • ${vehiclesMap[trip.vehicle_id]?.plate || "N/A"}</p>
-        <span class="status-badge ${getStatusClass(trip.status)}">${trip.status}</span>
+    // Sort newest first
+    unifiedItems.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+
+    // Filter by search
+    if (search) {
+      unifiedItems = unifiedItems.filter((item) => {
+        return (
+          item.code.toLowerCase().includes(search) ||
+          item.title.toLowerCase().includes(search) ||
+          item.sub.toLowerCase().includes(search) ||
+          item.clientName.toLowerCase().includes(search) ||
+          item.vehiclePlate.toLowerCase().includes(search) ||
+          item.driverName.toLowerCase().includes(search) ||
+          item.status.toLowerCase().includes(search) ||
+          item.cargoOrDuration.toLowerCase().includes(search)
+        );
+      });
+    }
+
+    if (!unifiedItems.length) {
+      tripsContainer.innerHTML = `
+        <div style="text-align: center; color: var(--text-muted); padding: 48px 20px;">
+          <i data-lucide="inbox" size="36" style="margin-bottom: 12px; opacity: 0.3;"></i>
+          <p style="font-weight: 600; margin: 0 0 4px;">No services found</p>
+          <small style="font-size: 12px; color: var(--text-light);">Try adjusting your filter or search query</small>
+        </div>
       `;
-      btn.onclick = () => selectTrip(trip.id);
+      if (window.lucide) window.lucide.createIcons();
+      return;
+    }
+
+    unifiedItems.forEach((item) => {
+      const isSelected =
+        selectedService &&
+        selectedService.type === item._type &&
+        selectedService.id === item.id;
+
+      const btn = document.createElement("div");
+      btn.className = "trip-item" + (isSelected ? " active" : "");
+      btn.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
+          <h3 style="margin: 0; font-size: 14.5px; font-weight: 800; color: var(--text-main);">${item.title}</h3>
+          <span class="service-type-tag ${item._type}">
+            <i data-lucide="${item._type === "hauling" ? "truck" : "car"}" size="11"></i>
+            ${item._type === "hauling" ? "Hauling" : "Rental"}
+          </span>
+        </div>
+        <p style="margin: 2px 0 6px; font-size: 12.5px; color: var(--text-muted); font-weight: 500;">
+          ${item.sub}
+        </p>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
+          <span style="font-size: 11.5px; color: var(--text-light); font-weight: 600;">
+            ${item.cargoOrDuration}
+          </span>
+          <span class="status-badge ${item.statusClass}">${item.status}</span>
+        </div>
+      `;
+      btn.onclick = () => selectService(item._type, item.id);
       tripsContainer.appendChild(btn);
     });
+
+    if (window.lucide) window.lucide.createIcons();
+  };
+
+  const renderTrips = renderServices; // Alias for backward compatibility
+
+  const selectService = (type, id) => {
+    selectedService = { type, id };
+    if (type === "hauling") {
+      selectedTripId = id;
+      selectTrip(id);
+    } else {
+      selectedTripId = null;
+      selectRental(id);
+    }
   };
 
   const selectTrip = (id) => {
     const trip = trips.find((t) => t.id === id);
     selectedTripId = id;
-    renderTrips(searchInput.value);
+    selectedService = { type: "hauling", id };
+    renderServices(searchInput.value);
 
     if (!trip) {
-      tripDetails.innerHTML = '<p style="text-align:center;">Select a trip</p>';
+      tripDetails.innerHTML = '<p style="text-align:center;">Select a service</p>';
       return;
     }
 
@@ -302,9 +466,12 @@ window.initScheduling_page = function () {
 
     tripDetails.innerHTML = `
       <div class="trip-details-content">
-        <div class="detail-card">
+        <div class="detail-card" style="border-left: 4px solid var(--primary);">
           <h4>Trip Number</h4>
-          <p>${trip.trip_number}</p>
+          <p style="font-weight: 800; color: var(--primary);">${trip.trip_number}</p>
+          <span class="service-type-tag hauling" style="margin-top: 4px; display: inline-flex;">
+            <i data-lucide="truck" size="12"></i> Hauling Dispatch
+          </span>
         </div>
 
         <div class="detail-card">
@@ -316,7 +483,7 @@ window.initScheduling_page = function () {
             <option value="Cancelled" ${trip.status === "Cancelled" ? "selected" : ""}>Cancelled</option>
             <option value="Delayed" ${trip.status === "Delayed" ? "selected" : ""}>Delayed</option>
           </select>
-          <button id="saveStatusBtn">Update</button>
+          <button id="saveStatusBtn" class="btn-primary" style="margin-top: 6px;">Update</button>
         </div>
 
         <div class="detail-card">
@@ -347,8 +514,8 @@ window.initScheduling_page = function () {
         </div>
 
         <div class="detail-card">
-          <h4>Customer No.</h4>
-          <p>${trip.customer_number}</p>
+          <h4>Customer / Shipper</h4>
+          <p>${client?.name || trip.customer_number || "Direct Shipper"}</p>
         </div>
 
         <div class="detail-card" style="background: rgba(37,99,235,0.06); border-color: rgba(37,99,235,0.25);">
@@ -371,6 +538,8 @@ window.initScheduling_page = function () {
       </div>
     `;
 
+    if (window.lucide) window.lucide.createIcons();
+
     document.getElementById("copyTrackLinkBtn")?.addEventListener("click", () => {
       const trackingUrl = `${window.location.origin}/track/${trip.tracking_code || trip.trip_number}`;
       navigator.clipboard.writeText(trackingUrl);
@@ -383,7 +552,7 @@ window.initScheduling_page = function () {
       if (!result.success) return alert("Failed to update: " + (result.error || ""));
       // After update, main will recalculate statuses for driver/vehicle. Just refresh UI.
       await loadResources();
-      await loadTrips();
+      await loadServices();
       selectTrip(id);
     });
 
@@ -419,8 +588,144 @@ window.initScheduling_page = function () {
         const result = await window.api.deleteTrip(id);
         if (!result.success) return alert("Failed to delete trip: " + (result.error || ""));
         selectedTripId = null;
+        selectedService = null;
         await loadResources();
-        await loadTrips();
+        await loadServices();
+        tripDetails.innerHTML = '<div class="no-trip-selected" style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-muted);"><i data-lucide="layers" size="48" style="margin-bottom: 16px; opacity: 0.2;"></i><p>Select a service to view dispatch & contract details</p></div>';
+        if (window.lucide) window.lucide.createIcons();
+      }
+    });
+  };
+
+  // --------------------
+  // Rental Details Viewer
+  // --------------------
+  const selectRental = (id) => {
+    const rental = rentals.find((r) => r.id === id);
+    selectedService = { type: "rental", id };
+    renderServices(searchInput?.value || "");
+
+    if (!rental) {
+      tripDetails.innerHTML = '<p style="text-align:center;">Select a service agreement</p>';
+      return;
+    }
+
+    const client = rental.clients || clientsMap[rental.client_id];
+    const vehicle = rental.vehicles || vehiclesMap[rental.vehicle_id];
+    const driver = rental.employees || driversMap[rental.driver_id];
+
+    tripDetails.innerHTML = `
+      <div class="trip-details-content">
+        <div class="detail-card" style="border-left: 4px solid #673ab7;">
+          <h4>Rental Agreement Number</h4>
+          <p style="font-weight: 800; color: #673ab7;">${rental.agreement_number || ("RNT-" + rental.id)}</p>
+          <span class="service-type-tag rental" style="margin-top: 4px; display: inline-flex;">
+            <i data-lucide="car" size="12"></i> Car Rental Agreement
+          </span>
+        </div>
+
+        <div class="detail-card">
+          <h4>Rental Status</h4>
+          <div style="display: flex; gap: 8px; margin-top: 4px;">
+            <select id="updateRentalStatusSelect" style="flex: 1; padding: 6px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 13px;">
+              <option value="Reserved" ${rental.rental_status === "Reserved" ? "selected" : ""}>Reserved</option>
+              <option value="Active" ${rental.rental_status === "Active" ? "selected" : ""}>Active (Checked Out)</option>
+              <option value="Completed" ${rental.rental_status === "Completed" ? "selected" : ""}>Completed (Returned)</option>
+              <option value="Cancelled" ${rental.rental_status === "Cancelled" ? "selected" : ""}>Cancelled</option>
+            </select>
+            <button id="saveRentalStatusBtn" class="btn-primary" style="padding: 6px 14px; font-size: 13px; background: #673ab7;">Update</button>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <h4>Customer / Lessee</h4>
+          <p style="font-weight: 700;">${client?.name || "Direct Customer"}</p>
+          <small style="color: var(--text-muted); display: block;">${client?.company_name ? client.company_name + " • " : ""}${client?.phone || client?.email || "No contact info"}</small>
+        </div>
+
+        <div class="detail-card">
+          <h4>Assigned Vehicle</h4>
+          <p style="font-weight: 700;">${vehicle?.plate || "N/A"}</p>
+          <small style="color: var(--text-muted); display: block;">${vehicle?.brand || ""} ${vehicle?.model || ""} (${vehicle?.vehicle_type || "Rental Fleet"})</small>
+        </div>
+
+        <div class="detail-card">
+          <h4>Rental Period</h4>
+          <p>From: <strong>${formatDateTime(rental.start_datetime)}</strong></p>
+          <p>To: <strong>${formatDateTime(rental.expected_return_datetime)}</strong></p>
+          <small style="color: #673ab7; font-weight: 700;">Duration: ${rental.total_days || 1} day(s)</small>
+        </div>
+
+        <div class="detail-card">
+          <h4>Rental Type & Driver</h4>
+          <p style="font-weight: 700;">${rental.rental_type || "Self-Drive"}</p>
+          <small style="color: var(--text-muted);">${rental.rental_type === "With Driver" ? (driver?.full_name ? "Driver: " + driver.full_name : "Driver Assigned") : "Customer Self-Drive"}</small>
+        </div>
+
+        <div class="detail-card" style="background: rgba(103, 58, 183, 0.05); border-color: rgba(103, 58, 183, 0.25);">
+          <h4>Financial Breakdown</h4>
+          <div style="font-size: 13px; line-height: 1.6; margin-top: 4px;">
+            <div>Daily Rate: <strong>₱${Number(rental.daily_rate || 0).toLocaleString()}</strong> / day</div>
+            <div>Security Deposit: <strong>₱${Number(rental.security_deposit || 0).toLocaleString()}</strong></div>
+            <div style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(103,58,183,0.3); font-weight: 800; font-size: 14px; color: #673ab7;">
+              Total Estimated: ₱${Number(rental.base_rental_amount || 0).toLocaleString()}
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <h4>Notes / Remarks</h4>
+          <p style="font-size: 12.5px; color: var(--text-muted);">${rental.notes || "No special instructions provided."}</p>
+        </div>
+
+        <div class="trip-actions" style="grid-column: 1 / -1; display: flex; gap: 12px; margin-top: 16px;">
+          ${rental.rental_status === "Reserved" ? '<button id="checkoutRentalBtn" class="btn-primary" style="background: #16a34a; border-color: #16a34a;"><i data-lucide="key" size="14"></i> Handover / Check Out</button>' : ""}
+          ${rental.rental_status === "Active" ? '<button id="returnRentalBtn" class="btn-primary" style="background: #2563eb; border-color: #2563eb;"><i data-lucide="check-square" size="14"></i> Complete Return</button>' : ""}
+          <button id="deleteRentalBtn" class="btn-secondary" style="background: var(--error-bg); color: var(--error); border-color: var(--error);"><i data-lucide="trash-2" size="14"></i> Delete Agreement</button>
+        </div>
+      </div>
+    `;
+
+    if (window.lucide) window.lucide.createIcons();
+
+    document.getElementById("saveRentalStatusBtn")?.addEventListener("click", async () => {
+      const newStatus = document.getElementById("updateRentalStatusSelect")?.value;
+      if (!newStatus) return;
+      const res = await window.api.rentals.updateStatus(id, newStatus);
+      if (res?.success === false) return alert("Failed to update status: " + res.error);
+      alert("Rental status updated to " + newStatus);
+      await loadServices();
+      selectRental(id);
+    });
+
+    document.getElementById("checkoutRentalBtn")?.addEventListener("click", async () => {
+      if (confirm("Proceed with vehicle dispatch and handover to customer?")) {
+        const res = await window.api.rentals.updateStatus(id, "Active");
+        if (res?.success === false) return alert("Failed to check out: " + res.error);
+        alert("Vehicle successfully checked out to customer!");
+        await loadServices();
+        selectRental(id);
+      }
+    });
+
+    document.getElementById("returnRentalBtn")?.addEventListener("click", async () => {
+      if (confirm("Mark vehicle as returned and complete this rental agreement?")) {
+        const res = await window.api.rentals.updateStatus(id, "Completed");
+        if (res?.success === false) return alert("Failed to complete return: " + res.error);
+        alert("Vehicle successfully returned! Security deposit can now be reconciled.");
+        await loadServices();
+        selectRental(id);
+      }
+    });
+
+    document.getElementById("deleteRentalBtn")?.addEventListener("click", async () => {
+      if (confirm(`Are you sure you want to delete rental agreement ${rental.agreement_number || id}? This cannot be undone.`)) {
+        const res = await window.api.rentals.delete(id);
+        if (res?.success === false) return alert("Failed to delete agreement: " + res.error);
+        selectedService = null;
+        await loadServices();
+        tripDetails.innerHTML = '<div class="no-trip-selected" style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-muted);"><i data-lucide="layers" size="48" style="margin-bottom: 16px; opacity: 0.2;"></i><p>Select a service to view dispatch & contract details</p></div>';
+        if (window.lucide) window.lucide.createIcons();
       }
     });
   };
