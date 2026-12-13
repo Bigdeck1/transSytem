@@ -4,9 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; img-src 'self' data: https:;">
-  <title>Client Management | JRR Transport</title>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap&family=Inter:wght@400;500;600"
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; img-src 'self' data: https:;">
+  <title>JRR Transport | Client Management</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap&family=Inter:wght@400;500;600"
     rel="stylesheet">
   <link rel="stylesheet" href="../css/shared.css" />
   <link rel="stylesheet" href="../css/sidebar.css" />
@@ -70,7 +72,8 @@
         <li><a href="status_page.html"><i data-lucide="activity"></i><span>Live Radar GPS</span></a></li>
         <li><a href="vehicles_page.html"><i data-lucide="truck"></i><span>Fleet Assets</span></a></li>
         <li><a href="employee_management.html"><i data-lucide="users"></i><span>Drivers & Staff</span></a></li>
-        <li><a href="client_history_page.html" class="active"><i data-lucide="user-check"></i><span>Customers</span></a></li>
+        <li><a href="client_history_page.html" class="active"><i data-lucide="user-check"></i><span>Customers</span></a>
+        </li>
         <li><a href="graph_page.html"><i data-lucide="pie-chart"></i><span>Analytics</span></a></li>
         <li><a href="report_page.html"><i data-lucide="file-text"></i><span>Reports</span></a></li>
         <li><a href="index.html" id="logout-btn"><i data-lucide="log-out"></i><span>Logout</span></a></li>
@@ -148,7 +151,8 @@
           </div>
           <div>
             <label>PHONE NUMBER</label>
-            <input type="text" id="clientPhone" maxlength="20" pattern="[\d\s\+\-\(\)]{7,20}" title="Valid phone: digits, spaces, +, -, () — 7 to 20 characters" placeholder="+63 XXX XXX XXXX">
+            <input type="text" id="clientPhone" maxlength="20" pattern="[\d\s\+\-\(\)]{7,20}"
+              title="Valid phone: digits, spaces, +, -, () — 7 to 20 characters" placeholder="+63 XXX XXX XXXX">
           </div>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
@@ -191,7 +195,8 @@
           </div>
           <div>
             <label>PHONE</label>
-            <input type="text" id="editClientPhone" maxlength="20" pattern="[\d\s\+\-\(\)]{7,20}" title="Valid phone: digits, spaces, +, -, () — 7 to 20 characters">
+            <input type="text" id="editClientPhone" maxlength="20" pattern="[\d\s\+\-\(\)]{7,20}"
+              title="Valid phone: digits, spaces, +, -, () — 7 to 20 characters">
           </div>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">

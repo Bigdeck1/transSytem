@@ -72,7 +72,7 @@
   <div class="sidebar">
     <div class="brand-small">
       <div>
-        <img src="../../assets/VishnuuLogo.png" alt="JRR Logo" style="width: 100%; height: 100%; object-fit: contain;">
+        <img src="../../assets/logo.png" alt="JRR Logo" style="width: 100%; height: 100%; object-fit: contain;">
       </div>
       <h2><span id="welcomeTitle">VISHNUU</span></h2>
     </div>
@@ -80,7 +80,8 @@
     <nav class="sidebar-nav">
       <ul id="menu-list">
         <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a></li>
-        <li><a href="scheduling_page.html" class="active"><i data-lucide="map-pin"></i><span>Hauling & Rentals</span></a></li>
+        <li><a href="scheduling_page.html" class="active"><i data-lucide="map-pin"></i><span>Hauling &
+              Rentals</span></a></li>
         <li><a href="status_page.html"><i data-lucide="activity"></i><span>Live Radar GPS</span></a></li>
         <li><a href="vehicles_page.html"><i data-lucide="truck"></i><span>Fleet Assets</span></a></li>
         <li><a href="employee_management.html"><i data-lucide="users"></i><span>Drivers & Staff</span></a></li>
@@ -125,43 +126,55 @@
     <!-- METRICS ROW: UNIFIED FLEET OPERATIONS -->
 
     <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px;">
-      <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 20px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-sm);">
-        <div style="width: 44px; height: 44px; border-radius: 12px; background: #E3F2FD; color: #1976D2; display: flex; align-items: center; justify-content: center;">
+      <div
+        style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 20px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-sm);">
+        <div
+          style="width: 44px; height: 44px; border-radius: 12px; background: #E3F2FD; color: #1976D2; display: flex; align-items: center; justify-content: center;">
           <i data-lucide="truck" size="22"></i>
         </div>
         <div>
           <div style="font-size: 22px; font-weight: 800; color: var(--text-main);" id="statActiveTrips">0</div>
-          <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Active Hauling</div>
+          <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Active
+            Hauling</div>
         </div>
       </div>
 
-      <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 20px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-sm);">
-        <div style="width: 44px; height: 44px; border-radius: 12px; background: #EDE7F6; color: #673AB7; display: flex; align-items: center; justify-content: center;">
+      <div
+        style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 20px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-sm);">
+        <div
+          style="width: 44px; height: 44px; border-radius: 12px; background: #EDE7F6; color: #673AB7; display: flex; align-items: center; justify-content: center;">
           <i data-lucide="car" size="22"></i>
         </div>
         <div>
           <div style="font-size: 22px; font-weight: 800; color: var(--text-main);" id="statActiveRentals">0</div>
-          <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Active Rentals</div>
+          <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Active
+            Rentals</div>
         </div>
       </div>
 
-      <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 20px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-sm);">
-        <div style="width: 44px; height: 44px; border-radius: 12px; background: #F0FDF4; color: #16A34A; display: flex; align-items: center; justify-content: center;">
+      <div
+        style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 20px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-sm);">
+        <div
+          style="width: 44px; height: 44px; border-radius: 12px; background: #F0FDF4; color: #16A34A; display: flex; align-items: center; justify-content: center;">
           <i data-lucide="check-circle-2" size="22"></i>
         </div>
         <div>
           <div style="font-size: 22px; font-weight: 800; color: var(--text-main);" id="statAvailableVehicles">0</div>
-          <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Available Fleet</div>
+          <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Available
+            Fleet</div>
         </div>
       </div>
 
-      <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 20px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-sm);">
-        <div style="width: 44px; height: 44px; border-radius: 12px; background: #FFFBEB; color: #D97706; display: flex; align-items: center; justify-content: center;">
+      <div
+        style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 20px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-sm);">
+        <div
+          style="width: 44px; height: 44px; border-radius: 12px; background: #FFFBEB; color: #D97706; display: flex; align-items: center; justify-content: center;">
           <i data-lucide="layers" size="22"></i>
         </div>
         <div>
           <div style="font-size: 22px; font-weight: 800; color: var(--text-main);" id="statTotalServices">0</div>
-          <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Services</div>
+          <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total
+            Services</div>
         </div>
       </div>
     </div>
@@ -170,9 +183,11 @@
       <!-- LIST COLUMN -->
       <div class="trip-list-panel">
         <!-- Service Type Filter Pills -->
-        <div style="padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 8px; background: var(--bg-main, #F8FAFC);">
+        <div
+          style="padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 8px; background: var(--bg-main, #F8FAFC);">
           <button type="button" class="pill active" id="filterAllBtn">All Services</button>
-          <button type="button" class="pill" id="filterHaulingBtn"><i data-lucide="truck" size="12"></i> Hauling</button>
+          <button type="button" class="pill" id="filterHaulingBtn"><i data-lucide="truck" size="12"></i>
+            Hauling</button>
           <button type="button" class="pill" id="filterRentalsBtn"><i data-lucide="car" size="12"></i> Rentals</button>
         </div>
 
@@ -206,12 +221,15 @@
   <div id="serviceOptionModal" class="modal" style="display: none;">
     <div class="service-option-modal-content">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-        <h2 style="margin: 0; font-size: 21px; font-weight: 800; color: var(--primary-navy); display: flex; align-items: center; gap: 8px;">
+        <h2
+          style="margin: 0; font-size: 21px; font-weight: 800; color: var(--primary-navy); display: flex; align-items: center; gap: 8px;">
           <i data-lucide="plus-circle" size="20" style="color: var(--primary);"></i> Select Service Type
         </h2>
-        <span class="close-modal close-btn" id="closeServiceOptionBtn" style="cursor: pointer; font-size: 24px; color: var(--text-muted);">&times;</span>
+        <span class="close-modal close-btn" id="closeServiceOptionBtn"
+          style="cursor: pointer; font-size: 24px; color: var(--text-muted);">&times;</span>
       </div>
-      <p style="color: var(--text-muted); font-size: 13.5px; margin: 0 0 22px;">Choose whether to dispatch a cargo hauling trip or initiate a vehicle rental</p>
+      <p style="color: var(--text-muted); font-size: 13.5px; margin: 0 0 22px;">Choose whether to dispatch a cargo
+        hauling trip or initiate a vehicle rental</p>
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
         <!-- Option 1: Hauling Dispatch -->
@@ -223,7 +241,9 @@
           <p style="font-size: 12px; color: var(--text-muted); line-height: 1.4; margin: 0 0 16px; min-height: 48px;">
             Cargo freight, dual-leg route tracking, volume estimation & driver assignment.
           </p>
-          <span style="display: inline-block; padding: 7px 16px; border-radius: 20px; background: #1976D2; color: #fff; font-size: 12px; font-weight: 700;">New Hauling Dispatch ➔</span>
+          <span
+            style="display: inline-block; padding: 7px 16px; border-radius: 20px; background: #1976D2; color: #fff; font-size: 12px; font-weight: 700;">New
+            Hauling Dispatch ➔</span>
         </div>
 
         <!-- Option 2: Car Rental -->
@@ -235,7 +255,9 @@
           <p style="font-size: 12px; color: var(--text-muted); line-height: 1.4; margin: 0 0 16px; min-height: 48px;">
             Passenger vehicle hire for self-drive or chauffeur service with automated rate & deposit calculation.
           </p>
-          <span style="display: inline-block; padding: 7px 16px; border-radius: 20px; background: #673AB7; color: #fff; font-size: 12px; font-weight: 700;">New Car Rental ➔</span>
+          <span
+            style="display: inline-block; padding: 7px 16px; border-radius: 20px; background: #673AB7; color: #fff; font-size: 12px; font-weight: 700;">New
+            Car Rental ➔</span>
         </div>
       </div>
     </div>
@@ -256,7 +278,8 @@
             <p class="service-modal-subtitle">Assign cargo, driver, vehicle and configure dual-leg transit route</p>
           </div>
         </div>
-        <span class="close-modal close-btn" id="closeTripModalBtn" style="cursor: pointer; font-size: 24px; color: var(--text-muted);">&times;</span>
+        <span class="close-modal close-btn" id="closeTripModalBtn"
+          style="cursor: pointer; font-size: 24px; color: var(--text-muted);">&times;</span>
       </div>
 
       <form id="newTripForm">
@@ -266,39 +289,43 @@
             <input type="text" id="tripNumberInput" placeholder="e.g. TRP-9900" required maxlength="20" readonly
               style="background: rgba(0,0,0,0.04); font-family: monospace; font-weight: 700;">
           </div>
-          
+
           <div class="service-form-group">
             <label>Assigned Driver *</label>
             <select id="driverSelect" required></select>
           </div>
-          
+
           <div class="service-form-group">
             <label>Fleet Vehicle *</label>
             <select id="vehicleSelect" required></select>
           </div>
-          
+
           <div class="service-form-group">
             <label>Client / Customer *</label>
             <select id="clientSelect" required></select>
           </div>
-          
+
           <div class="service-form-group">
             <label>Cargo Type / Description *</label>
-            <input type="text" id="cargoInput" placeholder="e.g. Construction Materials, Cold Storage Goods" required maxlength="100">
+            <input type="text" id="cargoInput" placeholder="e.g. Construction Materials, Cold Storage Goods" required
+              maxlength="100">
           </div>
 
           <!-- AUTOMATED PACKAGE ESTIMATION WIDGET -->
           <div class="service-form-group full-width"
             style="background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 12px; padding: 16px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <span style="font-weight: 700; font-size: 13px; color: var(--primary);">📦 Automated Package Estimation</span>
+              <span style="font-weight: 700; font-size: 13px; color: var(--primary);">📦 Automated Package
+                Estimation</span>
               <span id="packageEstimateBadge"
-                style="font-size: 11px; font-weight: 700; background: #EFF6FF; color: #1D4ED8; padding: 3px 8px; border-radius: 6px;">Auto-Estimator Ready</span>
+                style="font-size: 11px; font-weight: 700; background: #EFF6FF; color: #1D4ED8; padding: 3px 8px; border-radius: 6px;">Auto-Estimator
+                Ready</span>
             </div>
             <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px;">
               <div>
                 <label style="font-size: 11px;">Length (cm)</label>
-                <input type="number" id="pkgLength" placeholder="100" min="1" style="padding: 6px 10px; font-size: 12px;">
+                <input type="number" id="pkgLength" placeholder="100" min="1"
+                  style="padding: 6px 10px; font-size: 12px;">
               </div>
               <div>
                 <label style="font-size: 11px;">Width (cm)</label>
@@ -306,11 +333,13 @@
               </div>
               <div>
                 <label style="font-size: 11px;">Height (cm)</label>
-                <input type="number" id="pkgHeight" placeholder="60" min="1" style="padding: 6px 10px; font-size: 12px;">
+                <input type="number" id="pkgHeight" placeholder="60" min="1"
+                  style="padding: 6px 10px; font-size: 12px;">
               </div>
               <div>
                 <label style="font-size: 11px;">Weight (kg)</label>
-                <input type="number" id="pkgWeight" placeholder="50" min="0.1" step="0.1" style="padding: 6px 10px; font-size: 12px;">
+                <input type="number" id="pkgWeight" placeholder="50" min="0.1" step="0.1"
+                  style="padding: 6px 10px; font-size: 12px;">
               </div>
             </div>
             <div style="display: flex; gap: 16px; margin-bottom: 10px; font-size: 12px;">
@@ -328,7 +357,8 @@
                 <span>Chargeable: <strong id="estChargeableWeight">0.00 kg</strong></span>
               </div>
               <div style="display: flex; justify-content: space-between; margin-top: 4px;">
-                <span>Suggested Vehicle: <strong id="estVehicleTier" style="color: var(--primary);">Standard</strong></span>
+                <span>Suggested Vehicle: <strong id="estVehicleTier"
+                    style="color: var(--primary);">Standard</strong></span>
                 <span>Est. Base Fare: <strong id="estFareAmount" style="color: #16a34a;">₱0.00</strong></span>
               </div>
             </div>
@@ -338,23 +368,28 @@
             <label>Pickup Location *</label>
             <input type="text" id="pickupLocationInput" required maxlength="200" placeholder="Enter pickup address">
           </div>
-          
+
           <div class="service-form-group">
             <label>Delivery Location *</label>
-            <input type="text" id="deliveryLocationInput" required maxlength="200" placeholder="Enter delivery destination">
+            <input type="text" id="deliveryLocationInput" required maxlength="200"
+              placeholder="Enter delivery destination">
           </div>
 
           <!-- DUAL-LEG ROUTE ESTIMATION CARD -->
           <div class="service-form-group full-width"
             style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 14px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-              <span style="font-weight: 700; font-size: 12px; color: #334155;">📍 Dual-Leg Route (Depot ➔ Pickup ➔ Delivery)</span>
+              <span style="font-weight: 700; font-size: 12px; color: #334155;">📍 Dual-Leg Route (Depot ➔ Pickup ➔
+                Delivery)</span>
               <button type="button" id="calcRouteBtn"
-                style="background: #E2E8F0; border: none; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;">Recalculate Route</button>
+                style="background: #E2E8F0; border: none; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;">Recalculate
+                Route</button>
             </div>
             <div id="dualLegSummary" style="font-size: 11.5px; color: #64748B; line-height: 1.4;">
-              <div><strong>Leg 1 (Dispatch):</strong> HQ Depot ➔ Pickup Point (<span id="leg1Stats">Est. ~15 km • 25 mins</span>)</div>
-              <div><strong>Leg 2 (Transit):</strong> Pickup Point ➔ Destination (<span id="leg2Stats">Est. ~35 km • 50 mins</span>)</div>
+              <div><strong>Leg 1 (Dispatch):</strong> HQ Depot ➔ Pickup Point (<span id="leg1Stats">Est. ~15 km • 25
+                  mins</span>)</div>
+              <div><strong>Leg 2 (Transit):</strong> Pickup Point ➔ Destination (<span id="leg2Stats">Est. ~35 km • 50
+                  mins</span>)</div>
             </div>
           </div>
 
@@ -362,7 +397,7 @@
             <label>Pickup Date / Time *</label>
             <input type="datetime-local" id="pickupTimeInput" required>
           </div>
-          
+
           <div class="service-form-group">
             <label>Delivery Est. Date / Time *</label>
             <input type="datetime-local" id="deliveryTimeInput" required>
@@ -400,7 +435,8 @@
             <p class="service-modal-subtitle">Book passenger vehicle hire with automated duration & deposit tracking</p>
           </div>
         </div>
-        <span class="close-modal close-btn" id="closeRentalModalBtn" style="cursor: pointer; font-size: 24px; color: var(--text-muted);">&times;</span>
+        <span class="close-modal close-btn" id="closeRentalModalBtn"
+          style="cursor: pointer; font-size: 24px; color: var(--text-muted);">&times;</span>
       </div>
 
       <form id="newRentalForm">
@@ -457,7 +493,8 @@
             style="background: #F0FDF4; border: 1px dashed #86EFAC; border-radius: 12px; padding: 14px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
               <span style="font-weight: 700; font-size: 13px; color: #166534;">💰 Estimated Rental Contract Value</span>
-              <span style="font-size: 11px; font-weight: 700; background: #DCFCE7; color: #15803D; padding: 3px 8px; border-radius: 6px;">Auto-Calculated</span>
+              <span
+                style="font-size: 11px; font-weight: 700; background: #DCFCE7; color: #15803D; padding: 3px 8px; border-radius: 6px;">Auto-Calculated</span>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: baseline;">
               <span style="font-size: 12px; color: #166534;">Total (Days × Daily Rate):</span>
@@ -468,7 +505,8 @@
 
           <div class="service-form-group full-width">
             <label>Terms & Operation Notes</label>
-            <textarea id="rentalNotes" rows="2" placeholder="Destination constraints, client requirements, special handover notes..."></textarea>
+            <textarea id="rentalNotes" rows="2"
+              placeholder="Destination constraints, client requirements, special handover notes..."></textarea>
           </div>
         </div>
 

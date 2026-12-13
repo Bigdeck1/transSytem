@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net; img-src 'self' data: https:;">
   <title> JRR | Car Rental Management</title>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="../css/shared.css" />
   <link rel="stylesheet" href="../css/sidebar.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -216,10 +219,29 @@
       text-transform: uppercase;
     }
 
-    .badge-reserved { background: var(--warning-bg); color: var(--warning-dark); border: 1px solid var(--warning-border); }
-    .badge-active   { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
-    .badge-returned { background: #E0F2FE; color: #0284C7; border: 1px solid #BAE6FD; }
-    .badge-completed{ background: #F1F5F9; color: var(--text-muted); border: 1px solid var(--border); }
+    .badge-reserved {
+      background: var(--warning-bg);
+      color: var(--warning-dark);
+      border: 1px solid var(--warning-border);
+    }
+
+    .badge-active {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .badge-returned {
+      background: #E0F2FE;
+      color: #0284C7;
+      border: 1px solid #BAE6FD;
+    }
+
+    .badge-completed {
+      background: #F1F5F9;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
 
     .btn-action {
       display: inline-flex;
@@ -310,12 +332,13 @@
     }
   </style>
 </head>
+
 <body>
   <!-- SIDEBAR -->
   <div class="sidebar">
     <div class="brand-small">
       <div>
-        <img src="../../assets/VishnuuLogo.png" alt="JRR Logo" style="width:100%;height:100%;object-fit:contain;">
+        <img src="../../assets/logo.png" alt="JRR Logo" style="width:100%;height:100%;object-fit:contain;">
       </div>
       <h2><span id="welcomeTitle">VISHNUU</span></h2>
     </div>
@@ -323,7 +346,8 @@
     <nav class="sidebar-nav">
       <ul id="menu-list">
         <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a></li>
-        <li><a href="scheduling_page.html" class="active"><i data-lucide="map-pin"></i><span>Hauling & Rentals</span></a></li>
+        <li><a href="scheduling_page.html" class="active"><i data-lucide="map-pin"></i><span>Hauling &
+              Rentals</span></a></li>
         <li><a href="status_page.html"><i data-lucide="activity"></i><span>Live Radar GPS</span></a></li>
         <li><a href="vehicles_page.html"><i data-lucide="truck"></i><span>Fleet Assets</span></a></li>
         <li><a href="employee_management.html"><i data-lucide="users"></i><span>Drivers & Staff</span></a></li>
@@ -355,7 +379,8 @@
     <header class="rentals-header">
       <div>
         <h1 style="font-size: 26px; font-weight: 800; color: var(--primary-navy); margin: 0;">Operations & Services</h1>
-        <p style="color: var(--text-muted); font-size: 14px; margin: 4px 0 0;">Unified dispatching for cargo hauling & passenger vehicle rentals</p>
+        <p style="color: var(--text-muted); font-size: 14px; margin: 4px 0 0;">Unified dispatching for cargo hauling &
+          passenger vehicle rentals</p>
       </div>
       <button class="btn-primary" onclick="openServiceOptionModal()">
         <i data-lucide="plus-circle" size="18"></i> Create Service
@@ -382,21 +407,24 @@
         </div>
       </div>
       <div class="metric-card">
-        <div class="metric-icon" style="background: var(--warning-bg); color: var(--warning-dark);"><i data-lucide="calendar" size="22"></i></div>
+        <div class="metric-icon" style="background: var(--warning-bg); color: var(--warning-dark);"><i
+            data-lucide="calendar" size="22"></i></div>
         <div>
           <div class="metric-value" id="statReservedRentals">0</div>
           <div class="metric-label">Upcoming Reservations</div>
         </div>
       </div>
       <div class="metric-card">
-        <div class="metric-icon" style="background: var(--success-bg); color: var(--success);"><i data-lucide="check-circle-2" size="22"></i></div>
+        <div class="metric-icon" style="background: var(--success-bg); color: var(--success);"><i
+            data-lucide="check-circle-2" size="22"></i></div>
         <div>
           <div class="metric-value" id="statAvailableRentalVehicles">0</div>
           <div class="metric-label">Vehicles Available for Hire</div>
         </div>
       </div>
       <div class="metric-card">
-        <div class="metric-icon" style="background: #EDE7F6; color: #673AB7;"><i data-lucide="shield-check" size="22"></i></div>
+        <div class="metric-icon" style="background: #EDE7F6; color: #673AB7;"><i data-lucide="shield-check"
+            size="22"></i></div>
         <div>
           <div class="metric-value" id="statCompletedRentals">0</div>
           <div class="metric-label">Total Returned & Settled</div>
@@ -409,7 +437,8 @@
       <div class="toolbar">
         <div class="search-box">
           <i data-lucide="search" size="16" style="color: var(--text-light);"></i>
-          <input type="text" id="searchInput" placeholder="Search agreement #, customer, vehicle..." oninput="filterTable()" />
+          <input type="text" id="searchInput" placeholder="Search agreement #, customer, vehicle..."
+            oninput="filterTable()" />
         </div>
         <div class="filter-pills">
           <button class="pill active" onclick="setFilter('all', this)">All</button>
@@ -436,7 +465,8 @@
         </thead>
         <tbody id="rentalsTableBody">
           <tr>
-            <td colspan="9" style="text-align: center; color: var(--text-muted); padding: 36px;">Loading rental agreements...</td>
+            <td colspan="9" style="text-align: center; color: var(--text-muted); padding: 36px;">Loading rental
+              agreements...</td>
           </tr>
         </tbody>
       </table>
@@ -446,33 +476,48 @@
   <!-- ============================================================
        MODAL 1: SERVICE TYPE SELECTOR (MODAL OPTION)
   ============================================================ -->
-  <div id="serviceOptionModal" class="modal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center;">
-    <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); max-width: 580px; width: 90%; padding: 32px; box-shadow: var(--shadow-xl); position: relative;">
+  <div id="serviceOptionModal" class="modal"
+    style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center;">
+    <div
+      style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); max-width: 580px; width: 90%; padding: 32px; box-shadow: var(--shadow-xl); position: relative;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-        <h2 style="margin: 0; font-size: 22px; font-weight: 800; color: var(--primary-navy);">Choose Service Provider</h2>
-        <span onclick="closeModal('serviceOptionModal')" style="cursor: pointer; font-size: 26px; color: var(--text-muted); line-height: 1;">&times;</span>
+        <h2 style="margin: 0; font-size: 22px; font-weight: 800; color: var(--primary-navy);">Choose Service Provider
+        </h2>
+        <span onclick="closeModal('serviceOptionModal')"
+          style="cursor: pointer; font-size: 26px; color: var(--text-muted); line-height: 1;">&times;</span>
       </div>
-      <p style="color: var(--text-muted); font-size: 14px; margin: 0 0 24px;">Select the operational service workflow you want to create</p>
+      <p style="color: var(--text-muted); font-size: 14px; margin: 0 0 24px;">Select the operational service workflow
+        you want to create</p>
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
         <!-- Option: Hauling Dispatch -->
-        <div class="service-option-card" onclick="location.href='scheduling_page.html?open=hauling'" style="background: var(--card-bg); border: 2px solid var(--border); border-radius: 16px; padding: 22px 16px; cursor: pointer; text-align: center; transition: var(--transition);">
-          <div style="width: 54px; height: 54px; border-radius: 14px; background: #E3F2FD; color: #1976D2; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;">
+        <div class="service-option-card" onclick="location.href='scheduling_page.html?open=hauling'"
+          style="background: var(--card-bg); border: 2px solid var(--border); border-radius: 16px; padding: 22px 16px; cursor: pointer; text-align: center; transition: var(--transition);">
+          <div
+            style="width: 54px; height: 54px; border-radius: 14px; background: #E3F2FD; color: #1976D2; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;">
             <i data-lucide="truck" size="26"></i>
           </div>
           <h3 style="font-size: 16px; font-weight: 800; color: var(--text-main); margin: 0 0 6px;">Hauling Dispatch</h3>
-          <p style="font-size: 12px; color: var(--text-muted); line-height: 1.4; margin: 0 0 14px;">Cargo, equipment, freight transport with dual-leg routes & driver assignment</p>
-          <span style="display: inline-block; padding: 6px 14px; border-radius: 20px; background: #1976D2; color: #fff; font-size: 12px; font-weight: 700;">Dispatch Trip ➔</span>
+          <p style="font-size: 12px; color: var(--text-muted); line-height: 1.4; margin: 0 0 14px;">Cargo, equipment,
+            freight transport with dual-leg routes & driver assignment</p>
+          <span
+            style="display: inline-block; padding: 6px 14px; border-radius: 20px; background: #1976D2; color: #fff; font-size: 12px; font-weight: 700;">Dispatch
+            Trip ➔</span>
         </div>
 
         <!-- Option: Car Rental -->
-        <div class="service-option-card" onclick="openNewRentalFromSelector()" style="background: var(--card-bg); border: 2px solid var(--border); border-radius: 16px; padding: 22px 16px; cursor: pointer; text-align: center; transition: var(--transition);">
-          <div style="width: 54px; height: 54px; border-radius: 14px; background: #EDE7F6; color: #673AB7; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;">
+        <div class="service-option-card" onclick="openNewRentalFromSelector()"
+          style="background: var(--card-bg); border: 2px solid var(--border); border-radius: 16px; padding: 22px 16px; cursor: pointer; text-align: center; transition: var(--transition);">
+          <div
+            style="width: 54px; height: 54px; border-radius: 14px; background: #EDE7F6; color: #673AB7; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;">
             <i data-lucide="car" size="26"></i>
           </div>
           <h3 style="font-size: 16px; font-weight: 800; color: var(--text-main); margin: 0 0 6px;">Car Rental</h3>
-          <p style="font-size: 12px; color: var(--text-muted); line-height: 1.4; margin: 0 0 14px;">Vehicle hire for self-drive or chauffeur service with inspection checklists</p>
-          <span style="display: inline-block; padding: 6px 14px; border-radius: 20px; background: #673AB7; color: #fff; font-size: 12px; font-weight: 700;">New Agreement ➔</span>
+          <p style="font-size: 12px; color: var(--text-muted); line-height: 1.4; margin: 0 0 14px;">Vehicle hire for
+            self-drive or chauffeur service with inspection checklists</p>
+          <span
+            style="display: inline-block; padding: 6px 14px; border-radius: 20px; background: #673AB7; color: #fff; font-size: 12px; font-weight: 700;">New
+            Agreement ➔</span>
         </div>
       </div>
     </div>
@@ -481,13 +526,17 @@
   <!-- ============================================================
        MODAL 2: NEW RENTAL AGREEMENT
   ============================================================ -->
-  <div id="newRentalModal" class="modal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center;">
-    <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); max-width: 620px; width: 92%; max-height: 90vh; overflow-y: auto; padding: 28px; box-shadow: var(--shadow-xl);">
+  <div id="newRentalModal" class="modal"
+    style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center;">
+    <div
+      style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); max-width: 620px; width: 92%; max-height: 90vh; overflow-y: auto; padding: 28px; box-shadow: var(--shadow-xl);">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
-        <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: var(--primary-navy); display: flex; align-items: center; gap: 8px;">
+        <h2
+          style="margin: 0; font-size: 20px; font-weight: 800; color: var(--primary-navy); display: flex; align-items: center; gap: 8px;">
           <i data-lucide="car" size="20"></i> New Vehicle Rental Agreement
         </h2>
-        <span onclick="closeModal('newRentalModal')" style="cursor: pointer; font-size: 24px; color: var(--text-muted);">&times;</span>
+        <span onclick="closeModal('newRentalModal')"
+          style="cursor: pointer; font-size: 24px; color: var(--text-muted);">&times;</span>
       </div>
 
       <form id="newRentalForm" onsubmit="handleCreateRental(event)">
@@ -539,9 +588,11 @@
             <input type="number" id="rentalEstDays" readonly style="background: var(--bg-main);" />
           </div>
 
-          <div class="form-group full-width" style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 12px; padding: 12px;">
+          <div class="form-group full-width"
+            style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 12px; padding: 12px;">
             <label style="color: #166534;">Estimated Total Value (₱)</label>
-            <input type="number" id="rentalTotalAmount" readonly style="background: transparent; border: none; font-weight: 800; color: #15803d; font-size: 22px; padding: 4px 0;" />
+            <input type="number" id="rentalTotalAmount" readonly
+              style="background: transparent; border: none; font-weight: 800; color: #15803d; font-size: 22px; padding: 4px 0;" />
           </div>
 
           <div class="form-group full-width">
@@ -561,13 +612,17 @@
   <!-- ============================================================
        MODAL 3: VEHICLE CHECKOUT INSPECTION
   ============================================================ -->
-  <div id="checkoutModal" class="modal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center;">
-    <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); max-width: 500px; width: 90%; padding: 28px; box-shadow: var(--shadow-xl);">
+  <div id="checkoutModal" class="modal"
+    style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center;">
+    <div
+      style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); max-width: 500px; width: 90%; padding: 28px; box-shadow: var(--shadow-xl);">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
-        <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: var(--primary-navy); display: flex; align-items: center; gap: 8px;">
+        <h2
+          style="margin: 0; font-size: 20px; font-weight: 800; color: var(--primary-navy); display: flex; align-items: center; gap: 8px;">
           <i data-lucide="key" size="20"></i> Vehicle Checkout Inspection
         </h2>
-        <span onclick="closeModal('checkoutModal')" style="cursor: pointer; font-size: 24px; color: var(--text-muted);">&times;</span>
+        <span onclick="closeModal('checkoutModal')"
+          style="cursor: pointer; font-size: 24px; color: var(--text-muted);">&times;</span>
       </div>
 
       <form id="checkoutForm" onsubmit="handleConfirmCheckout(event)">
@@ -583,12 +638,14 @@
           </div>
           <div class="form-group full-width">
             <label>Pre-rental Exterior & Safety Condition Notes</label>
-            <textarea id="checkoutNotes" rows="3" placeholder="Verify spare tire, minor scratches, toolkit..."></textarea>
+            <textarea id="checkoutNotes" rows="3"
+              placeholder="Verify spare tire, minor scratches, toolkit..."></textarea>
           </div>
         </div>
         <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px;">
           <button type="button" class="btn-secondary" onclick="closeModal('checkoutModal')">Cancel</button>
-          <button type="submit" class="btn-primary" style="background: var(--primary-navy);">Confirm Vehicle Handover</button>
+          <button type="submit" class="btn-primary" style="background: var(--primary-navy);">Confirm Vehicle
+            Handover</button>
         </div>
       </form>
     </div>
@@ -597,13 +654,17 @@
   <!-- ============================================================
        MODAL 4: VEHICLE RETURN & SETTLEMENT
   ============================================================ -->
-  <div id="returnModal" class="modal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center;">
-    <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); max-width: 540px; width: 90%; padding: 28px; box-shadow: var(--shadow-xl);">
+  <div id="returnModal" class="modal"
+    style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center;">
+    <div
+      style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); max-width: 540px; width: 90%; padding: 28px; box-shadow: var(--shadow-xl);">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
-        <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: var(--primary-navy); display: flex; align-items: center; gap: 8px;">
+        <h2
+          style="margin: 0; font-size: 20px; font-weight: 800; color: var(--primary-navy); display: flex; align-items: center; gap: 8px;">
           <i data-lucide="check-circle-2" size="20"></i> Vehicle Return & Inspection
         </h2>
-        <span onclick="closeModal('returnModal')" style="cursor: pointer; font-size: 24px; color: var(--text-muted);">&times;</span>
+        <span onclick="closeModal('returnModal')"
+          style="cursor: pointer; font-size: 24px; color: var(--text-muted);">&times;</span>
       </div>
 
       <form id="returnForm" onsubmit="handleConfirmReturn(event)">
@@ -724,11 +785,11 @@
 
     function populateDropdowns() {
       const clientSelect = document.getElementById('rentalClientSelect');
-      clientSelect.innerHTML = '<option value="">Select Customer...</option>' + 
+      clientSelect.innerHTML = '<option value="">Select Customer...</option>' +
         customersList.map(c => `<option value="${c.id}">${c.name} (${c.email || c.phone || 'No Contact'})</option>`).join('');
 
       const vehicleSelect = document.getElementById('rentalVehicleSelect');
-      vehicleSelect.innerHTML = '<option value="">Select Vehicle...</option>' + 
+      vehicleSelect.innerHTML = '<option value="">Select Vehicle...</option>' +
         availableVehicles.map(v => `<option value="${v.id}" data-rate="${v.rental_rate_per_day || 2500}" data-deposit="${v.security_deposit_amount || 5000}">${v.brand} ${v.model} (${v.plate}) - ₱${v.rental_rate_per_day || 2500}/day</option>`).join('');
     }
 
@@ -868,12 +929,13 @@
       const filtered = allAgreements.filter(r => {
         const matchStatus = currentFilter === 'all' || r.rental_status === currentFilter;
         const matchQuery = (r.agreement_number || '').toLowerCase().includes(q) ||
-                           (r.clients?.name || '').toLowerCase().includes(q) ||
-                           (r.vehicles?.plate || '').toLowerCase().includes(q);
+          (r.clients?.name || '').toLowerCase().includes(q) ||
+          (r.vehicles?.plate || '').toLowerCase().includes(q);
         return matchStatus && matchQuery;
       });
       renderTable(filtered);
     }
   </script>
 </body>
+
 </html>
